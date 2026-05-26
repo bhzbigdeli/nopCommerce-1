@@ -1,0 +1,8 @@
+@model Nop.Plugin.Payments.Saman.Models.PaymentInfoModel
+
+@if (!string.IsNullOrEmpty(Model.DescriptionText))
+{
+    <div class="payment-description">
+        @Html.Raw(Model.DescriptionText)
+    </div>
+}

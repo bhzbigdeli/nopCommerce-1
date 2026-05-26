@@ -1,0 +1,40 @@
+Saman Bank (SEP) payment plugin for nopCommerce 4.30
+====================================================
+
+IMPORTANT
+---------
+This plugin targets nopCommerce 4.30 and uses the SYNCHRONOUS IPaymentMethod
+API of that release (netcoreapp3.1). It is intentionally NOT part of the
+4.80 solution in this repository - it will not compile against 4.80
+assemblies. To build it, copy this folder into the /src/Plugins directory of
+a nopCommerce 4.30 source tree and add it to the solution, or place the
+compiled output into /Plugins/Payments.Saman of a running 4.30 site.
+
+Installation
+------------
+1. Build (or copy the build output) into the running site's
+   \Plugins\Payments.Saman folder.
+2. Admin area > Configuration > Local plugins > install "Saman Bank (SEP)".
+3. Admin area > Configuration > Payment methods > configure the plugin.
+
+Configuration
+-------------
+- Terminal ID:        the TerminalId / MID issued to you by Saman Bank.
+- Token request URL:  default https://sep.shaparak.ir/onlinepg/onlinepg/GetToken
+- Payment page URL:   default https://sep.shaparak.ir/OnlinePG/OnlinePG
+- Verification URL:   default https://sep.shaparak.ir/verifyTxnRandomSessionkey/ipg/VerifyTransaction
+- Amount multiplier:  Saman expects amounts in Rials. Use 1 if the store
+                      currency is Rials, or 10 if the store currency is Toman.
+
+Payment flow
+------------
+1. After the order is placed, the plugin requests a payment token from the
+   gateway (using TerminalId, amount, the order GUID as ResNum, and the
+   callback URL) and redirects the customer to the SEP payment page.
+2. The gateway redirects the customer back to
+   /Plugins/PaymentSaman/Callback (POST) with the result.
+3. On a successful (State == "OK") callback, the plugin calls the gateway
+   verification endpoint with the returned RefNum. Only when verification
+   succeeds AND the settled amount matches the order amount is the order
+   marked as paid. Verification is the authoritative step that guards
+   against tampering and settles the funds.

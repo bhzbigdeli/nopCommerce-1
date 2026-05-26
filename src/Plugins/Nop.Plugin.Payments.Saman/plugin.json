@@ -1,0 +1,11 @@
+{
+  "Group": "Payment methods",
+  "FriendlyName": "Saman Bank (SEP)",
+  "SystemName": "Payments.Saman",
+  "Version": "1.00",
+  "SupportedVersions": [ "4.30" ],
+  "Author": "Community",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Payments.Saman.dll",
+  "Description": "Accept payments through the Saman Bank (Saman Electronic Payment / SEP) Internet payment gateway"
+}
